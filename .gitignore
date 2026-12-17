@@ -1,0 +1,6 @@
+node_modules/
+dist/
+ai/
+.claude/
+*.pdf
+.DS_Store
