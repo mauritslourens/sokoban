@@ -4,3 +4,5 @@ ai/
 .claude/
 *.pdf
 .DS_Store
+server/scores.json
+server/scores.json.tmp

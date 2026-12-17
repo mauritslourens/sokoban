@@ -28,6 +28,19 @@ export class MenuScene extends Phaser.Scene {
     text(height * 0.47, "Punten: 100 per kist op een stip + 10 per overgebleven seconde", 18, "#8a90a6");
     text(height * 0.58, `Highscore: ${getHighScore()}`, 24, "#e6c34a");
 
+    this.add
+      .text(width / 2, height * 0.82, this.sys.game.device.input.touch ? "Scorebord" : "Scorebord (S)", {
+        fontFamily: "sans-serif",
+        fontSize: "20px",
+        color: "#e8eaf0",
+        backgroundColor: "#2b3040",
+        padding: { x: 14, y: 6 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true })
+      .on("pointerup", () => this.scene.start("ScoreboardScene"));
+    this.input.keyboard!.once("keydown-S", () => this.scene.start("ScoreboardScene"));
+
     const touch = this.sys.game.device.input.touch;
     const start = text(height * 0.72, touch ? "Tik om te starten" : "Druk op Spatie om te starten", 28, "#ffffff");
     this.tweens.add({ targets: start, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });

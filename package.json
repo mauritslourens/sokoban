@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "node server/server.mjs",
+    "start": "npm run build && node server/server.mjs"
   },
   "dependencies": {
     "phaser": "4.3.0"
